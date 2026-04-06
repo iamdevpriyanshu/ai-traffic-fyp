@@ -1,0 +1,72 @@
+app:
+  output_dir: logs
+  display: true
+  save_logs: true
+  frame_skip: 2
+  source_fps: 20
+
+inputs:
+  directions:
+    north:
+      video: data/videos/north.mp4
+      camera_index: 0
+    south:
+      video: data/videos/south.mp4
+      camera_index: 1
+    east:
+      video: data/videos/east.mp4
+      camera_index: 2
+    west:
+      video: data/videos/west.mp4
+      camera_index: 3
+
+detection:
+  provider: ultralytics
+  model_name: yolo11n.pt
+  confidence_threshold: 0.35
+  fallback_confidence_threshold: 0.2
+  classes:
+    person: 0
+    bicycle: 1
+    car: 2
+    motorcycle: 3
+    bus: 5
+    truck: 7
+  density_weights:
+    bicycle: 1.0
+    motorcycle: 1.2
+    car: 2.0
+    bus: 3.5
+    truck: 3.0
+
+scheduler:
+  policy: density_proportional
+  base_green_sec: 8
+  min_green_sec: 8
+  max_green_sec: 45
+  yellow_sec: 3
+  all_red_sec: 1
+  fairness_boost_sec: 6
+  starvation_threshold_cycles: 2
+  fallback_fixed_green_sec: 15
+
+hardware:
+  enabled: false
+  gpio_backend: auto
+  mapping:
+    north:
+      red: 17
+      yellow: 27
+      green: 22
+    south:
+      red: 5
+      yellow: 6
+      green: 13
+    east:
+      red: 19
+      yellow: 26
+      green: 21
+    west:
+      red: 16
+      yellow: 20
+      green: 12
